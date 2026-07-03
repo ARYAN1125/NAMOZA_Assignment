@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Page title and meta: optimised for the campaign keyword -->
+    <title>Expert Orthopaedic Opinion | OrthoNow Bengaluru</title>
+    <meta name="description" content="Experiencing knee or back pain? Book a consultation with OrthoNow's orthopaedic specialists in Bengaluru. Trusted by 10,000+ patients.">
+
+    <!--
+      =====================================================================
+      GTM CONTAINER SNIPPET — paste the real GTM <script> tag here
+      once the container ID (GTM-XXXXXXX) is confirmed.
+      Keeping this as a comment avoids render-blocking in the interim.
+      =====================================================================
+    -->
+
+    <style>
+        /* =============================================================
+           DESIGN TOKENS — all colours and sizes live here.
+           Changing a variable updates the whole page consistently.
+           ============================================================= */
+        :root {
+            --primary:       #0056b3; /* OrthoNow brand blue              */
+            --primary-hover: #004494;
+            --bg-page:       #f5f7fa; /* light off-white page background   */
+            --bg-card:       #ffffff;
+            --text-dark:     #1a1a2e;
+            --text-mid:      #4a4a68;
+            --text-light:    #6b7280;
+            --success:       #059669;
+            --success-bg:    #d1fae5;
+            --border:        #e2e8f0;
+            --radius:        8px;
+            --shadow-card:   0 4px 24px rgba(0, 86, 179, 0.08);
+        }
+
+        /* =============================================================
+           RESET — consistent baseline across browsers
+           ============================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* =============================================================
+           BASE BODY — system font stack only (no external font requests)
+           This keeps LCP fast and PageSpeed score high.
+           ============================================================= */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                         Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =============================================================
+           HEADER — minimal branding only, no nav links.
+           Nav links dilute attention on a paid landing page.
+           ============================================================= */
+        header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .header-location {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* =============================================================
+           MAIN LAYOUT
+           Mobile-first: single column, form on top (above the fold).
+           column-reverse puts the form card ABOVE the copy on small
+           screens so the CTA is always visible without scrolling.
+           Desktop (768px+): two-column side-by-side layout.
+           ============================================================= */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 3rem;
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column-reverse; /* form first on mobile */
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                flex-direction: row;
+                align-items: center;
+                gap: 3rem;
+            }
+
+            .hero-copy  { flex: 1 1 0; }
+            .form-card  { flex: 0 0 420px; } /* card has a fixed width */
+        }
+
+        /* =============================================================
+           HERO COPY — headline hierarchy drives conversion intent
+           clamp() gives fluid type without a media query
+           ============================================================= */
+        .hero-copy h1 {
+            font-size: clamp(1.75rem, 4vw, 2.6rem);
+            line-height: 1.2;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .subheadline {
+            font-size: 1.05rem;
+            color: var(--text-mid);
+            margin-bottom: 1.75rem;
+            max-width: 480px;
+        }
+
+        /* =============================================================
+           TRUST BADGES — specific numbers beat vague superlatives.
+           Placed below copy so they reinforce, not distract.
+           ============================================================= */
+        .trust-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-mid);
+        }
+
+        .trust-icon {
+            width: 26px;
+            height: 26px;
+            min-width: 26px; /* prevents shrinking in flex */
+            background: #dbeafe;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* =============================================================
+           FORM CARD — the primary conversion element
+           ============================================================= */
+        .form-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+            padding: 2rem 1.75rem;
+            width: 100%;
+        }
+
+        .form-card h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-mid);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            /* min-height 48px satisfies WCAG touch-target guidelines */
+            padding: 0.85rem 1rem;
+            font-size: 1rem;
+            font-family: inherit;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-dark);
+            background: #fff;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.12);
+        }
+
+        /* =============================================================
+           CTA BUTTON — full-width, high contrast, clear action label
+           ============================================================= */
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            background: var(--primary);
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            font-family: inherit;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background-color 0.18s ease, transform 0.1s ease;
+            letter-spacing: 0.01em;
+        }
+
+        .btn-submit:hover  { background: var(--primary-hover); }
+        .btn-submit:active { transform: scale(0.98); } /* satisfying micro-interaction */
+
+        .privacy-note {
+            font-size: 0.73rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-top: 0.85rem;
+        }
+
+        /* =============================================================
+           THANK-YOU STATE — replaces the form after a valid submit.
+           Hidden via display:none; JS swaps it in without a page reload.
+           ============================================================= */
+        .thank-you {
+            display: none;     /* JS sets this to 'block' on submit */
+            text-align: center;
+            padding: 1.5rem 0;
+        }
+
+        .check-circle {
+            width: 64px;
+            height: 64px;
+            background: var(--success-bg);
+            color: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.25rem;
+        }
+
+        .thank-you h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 0.5rem;
+        }
+
+        .thank-you p {
+            font-size: 0.95rem;
+            color: var(--text-mid);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GTM noscript fallback (replace GTM-XXXXXXX when container is live) -->
+    <!-- <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> -->
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <a href="#" class="logo" aria-label="OrthoNow homepage">OrthoNow</a>
+        <span class="header-location">9 Clinics &middot; Bengaluru, Hyderabad &amp; Chennai</span>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+        <section class="hero" aria-label="Consultation booking">
+
+            <!-- COPY + TRUST (renders below form on mobile, left of form on desktop) -->
+            <div class="hero-copy">
+                <!--
+                  H1 mirrors the exact campaign tagline from the brief.
+                  Adding "faster than you think" addresses the #1 objection
+                  of working professionals: fear of a long waitlist.
+                -->
+                <h1>Get an expert orthopaedic opinion &mdash; faster than you think.</h1>
+
+                <p class="subheadline">
+                    Struggling with knee, back, or joint pain?
+                    OrthoNow's fellowship-trained specialists see working professionals
+                    across Bengaluru within days &mdash; not months.
+                </p>
+
+                <!-- Trust: three specific, verifiable proof points -->
+                <ul class="trust-list" aria-label="Why patients trust OrthoNow">
+                    <li class="trust-item">
+                        <span class="trust-icon" aria-hidden="true">&#10003;</span>
+                        <span>10,000+ patients treated across 9 clinics</span>
+                    </li>
+                    <li class="trust-item">
+                        <span class="trust-icon" aria-hidden="true">&#9733;</span>
+                        <span>Rated 4.8 / 5 on Google &middot; 600+ verified reviews</span>
+                    </li>
+                    <li class="trust-item">
+                        <span class="trust-icon" aria-hidden="true">+</span>
+                        <span>Fellowship-trained orthopaedic surgeons</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- FORM CARD (renders above copy on mobile for above-the-fold CTA) -->
+            <div class="form-card">
+
+                <!-- FORM STATE: visible by default -->
+                <div id="form-state">
+                    <h2>Book Your Consultation</h2>
+
+                    <!--
+                      Two fields only (Name + Phone) per brief.
+                      Fewer fields = significantly higher conversion rate
+                      in healthcare lead gen where email is not the norm.
+                    -->
+                    <form id="consultation-form">
+
+                        <!-- Field 1: Name -->
+                        <div class="form-group">
+                            <label for="full-name">Your Name</label>
+                            <input
+                                type="text"
+                                id="full-name"
+                                name="full_name"
+                                placeholder="e.g. Arjun Sharma"
+                                autocomplete="name"
+                                required
+                                minlength="2"
+                            >
+                        </div>
+
+                        <!-- Field 2: Phone — Indian number pattern [6-9] prefix -->
+                        <div class="form-group">
+                            <label for="phone-number">Mobile Number</label>
+                            <input
+                                type="tel"
+                                id="phone-number"
+                                name="phone_number"
+                                placeholder="10-digit mobile number"
+                                autocomplete="tel"
+                                required
+                                pattern="[6-9][0-9]{9}"
+                                title="Enter a valid 10-digit Indian mobile number"
+                                inputmode="numeric"
+                            >
+                        </div>
+
+                        <!-- CTA: action-oriented label, arrow gives directional cue -->
+                        <button type="submit" class="btn-submit" id="cta-submit">
+                            Request My Consultation &rarr;
+                        </button>
+
+                        <p class="privacy-note">
+                            &#128274; We never share your details. Our team calls to confirm your slot.
+                        </p>
+                    </form>
+                </div>
+
+                <!-- THANK-YOU STATE: hidden by default, shown after valid submit -->
+                <div id="thank-you-state" class="thank-you" aria-live="polite">
+                    <div class="check-circle" aria-hidden="true">&#10003;</div>
+                    <h3>Request Received!</h3>
+                    <p>
+                        Thank you, <strong id="display-name"></strong>.<br>
+                        Our care team will call <strong id="display-phone"></strong>
+                        shortly to confirm your appointment.
+                    </p>
+                </div>
+
+            </div><!-- /.form-card -->
+
+        </section>
+    </main>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        /**
+         * OrthoNow Landing Page — Consultation Form Handler
+         * ---------------------------------------------------
+         * Author:   Developer (Namoza Assignment)
+         * Purpose:  Handle form submit, fire GTM dataLayer event, swap UI state.
+         *
+         * HOW GTM USES THIS:
+         *   This script pushes 'consultation_form_submitted' to window.dataLayer.
+         *   In GTM you need:
+         *     1. Custom Event trigger  -> Event Name = "consultation_form_submitted"
+         *     2. GA4 Event tag         -> attached to that trigger
+         *     3. Google Ads Conversion -> attached to the same trigger
+         *
+         *   IMPORTANT: GTM CANNOT detect this submit automatically.
+         *   The dataLayer.push() below is the explicit signal GTM reads.
+         *   GTM reads from the dataLayer; it does not write to it.
+         *
+         * WHO WRITES THE DATALAYER PUSH?
+         *   The front-end developer writes this code in the HTML/JS.
+         *   GTM only responds to it via a Custom Event trigger.
+         *   This is the correct architecture for multi-step form tracking too —
+         *   the dev pushes an event at each step; GTM fires the tag on each push.
+         */
+
+        // Initialise dataLayer safely — does not overwrite GTM's existing array
+        window.dataLayer = window.dataLayer || [];
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Cache element references — DOM queries are expensive; do them once
+            var form          = document.getElementById('consultation-form');
+            var formState     = document.getElementById('form-state');
+            var thankYouState = document.getElementById('thank-you-state');
+            var displayName   = document.getElementById('display-name');
+            var displayPhone  = document.getElementById('display-phone');
+
+            /**
+             * handleSubmit
+             * Fires on the form's native 'submit' event.
+             * Listening on 'submit' (not 'click') ensures keyboard users
+             * who press Enter also trigger the handler correctly.
+             *
+             * @param {SubmitEvent} e
+             */
+            function handleSubmit(e) {
+
+                // Step 1: Prevent browser from navigating / reloading the page
+                e.preventDefault();
+
+                // Step 2: Read and sanitise field values
+                var name  = document.getElementById('full-name').value.trim();
+                var phone = document.getElementById('phone-number').value.trim();
+
+                // Step 3: Guard clause — both fields must be non-empty
+                // (belt-and-braces check beyond the HTML5 'required' attribute)
+                if (!name || !phone) {
+                    alert('Please fill in both your name and mobile number.');
+                    return;
+                }
+
+                // ============================================================
+                // Step 4: GTM DATALAYER PUSH — the conversion event
+                //
+                // This fires ONLY on a valid form submit, never on page load.
+                //
+                // Parameters (minimum 2 required by brief; we include 4):
+                //   event           — Required. GTM Custom Event trigger matches this.
+                //   form_name       — Identifies this form vs. other forms site-wide.
+                //   campaign_source — Maps to the Google Ads campaign targeting Bengaluru.
+                //   lead_category   — Enables GA4 audience segmentation by intent type.
+                //
+                // NOTE: PII (name, phone) is intentionally excluded from the push.
+                // Sending personal data to GA4 violates Google's ToS and India's DPDP Act.
+                // ============================================================
+                window.dataLayer.push({
+                    'event':           'consultation_form_submitted',
+                    'form_name':       'hero_consultation_form',
+                    'campaign_source': 'google_ads_bengaluru',
+                    'lead_category':   'orthopaedic_consultation'
+                });
+
+                // Step 5: Console output — visible in DevTools during the Loom demo.
+                // Expands the exact object that was pushed + the full array state.
+                console.log('=== OrthoNow: GTM dataLayer push fired ===');
+                console.log('Push object:', window.dataLayer[window.dataLayer.length - 1]);
+                console.log('Full dataLayer array:', window.dataLayer);
+                console.log('==========================================');
+
+                // Step 6: Personalise the thank-you message
+                displayName.textContent  = name.split(' ')[0]; // show first name only
+                displayPhone.textContent = phone;
+
+                // Step 7: Swap UI states — no page reload
+                formState.style.display     = 'none';
+                thankYouState.style.display = 'block';
+            }
+
+            // Attach the submit handler to the form element (not the button)
+            form.addEventListener('submit', handleSubmit);
+
+        }); // end DOMContentLoaded
+    </script>
+
+</body>
+</html>
